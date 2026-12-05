@@ -1,7 +1,8 @@
-Plaintext
 streamlit
+numpy<2.0.0
 rembg
 onnxruntime
+opencv-python-headless
 pillow
 pandas
 openpyxl
