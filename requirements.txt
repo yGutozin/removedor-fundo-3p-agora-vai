@@ -1,0 +1,8 @@
+Plaintext
+streamlit
+rembg
+onnxruntime
+pillow
+pandas
+openpyxl
+requests
