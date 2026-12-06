@@ -6,7 +6,7 @@ import requests
 import pandas as pd
 import streamlit as st
 from PIL import Image
-from rembg import remove
+from rembg import remove, new_session
 
 # Configuração da página
 st.set_page_config(page_title="Removedor de Fundo 3P", layout="centered")
@@ -40,13 +40,18 @@ if not (CLOUD_NAME and API_KEY and API_SECRET):
     st.error("Credenciais do Cloudinary não encontradas nos Secrets do Streamlit.")
     st.stop()
 
+@st.cache_resource
+def carregar_modelo():
+    return new_session("isnet-general-use")
+
 def remover_fundo_para_branco(image_bytes):
-    """Remove o fundo com IA e aplica fundo branco sólido em JPG."""
-    sem_fundo = remove(image_bytes)
+    """Remove o fundo com IA (IS-Net) e aplica fundo branco sólido em JPG."""
+    sessao = carregar_modelo()
+    sem_fundo = remove(image_bytes, session=sessao, post_process_mask=True)
     img_rgba = Image.open(io.BytesIO(sem_fundo)).convert("RGBA")
     fundo_branco = Image.new("RGBA", img_rgba.size, (255, 255, 255, 255))
     img_final = Image.alpha_composite(fundo_branco, img_rgba).convert("RGB")
-    
+
     buffer = io.BytesIO()
     img_final.save(buffer, format="JPEG", quality=92)
     buffer.seek(0)
