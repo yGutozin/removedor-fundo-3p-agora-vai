@@ -42,7 +42,7 @@ if not (CLOUD_NAME and API_KEY and API_SECRET):
 
 @st.cache_resource
 def carregar_modelo():
-return new_session("birefnet-general-lite")
+    return new_session("birefnet-general-lite")
 
 def remover_fundo_para_branco(image_bytes):
     """Remove o fundo com IA (IS-Net) e aplica fundo branco sólido em JPG."""
